@@ -1,0 +1,1188 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SAR Mission Explorer</title><style>*{box-sizing:border-box}
+:root{font:16px/1.48 "Segoe UI",Arial,sans-serif;color:#152844;background:#f4f7fb;--edge:#dce4ee;--blue:#175acf;--muted:#526783}
+body,h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;background:none;border:none;font-size:.9rem}button,select,input[type=checkbox],summary{cursor:pointer}button{padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550}button:hover,a{color:var(--blue)}button:disabled{opacity:.45;cursor:default}i{display:inline-flex}svg{flex:none}.wrap{width:min(92%,1320px);margin:auto}header{background:#091c34;color:white;overflow:hidden;position:relative}.top,.flex,.brand,.private,.bar,.tools,.line{display:flex;align-items:center}.top,.bar{justify-content:space-between}.top{height:63px;position:relative;z-index:2;border-bottom:1px solid #ffffff1f}.brand{font-size:1.16rem;font-weight:650;gap:9px;letter-spacing:-.4px}.private{font-size:.84rem;color:#d1deef;gap:7px}.hero{height:170px;position:relative;display:flex;align-items:center}.hero div{position:relative}.hero canvas{position:absolute;right:-5%;bottom:-25px;width: min(68vw,780px);height:235px;mask-image:linear-gradient(90deg,transparent,#000 40%)}h1{font-size:clamp(2.2rem,3.5vw,3.25rem);line-height:1.13;letter-spacing:-1.9px;font-weight:620}.hero p{margin-top:12px;color:#c4d3e6;font-size:1.04rem;max-width:50vw;text-shadow:0 1px 6px #091c34}nav{background:white;border-bottom:1px solid var(--edge)}nav .flex{gap:32px}nav button{height:58px;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px}nav button.on{color:var(--blue);border-color:currentColor}#count{font-size:.8rem;background:#eaf0f9;padding:0 7px;border-radius:6px}#download{margin-left:auto}main{min-height:63vh}#filters,#options,label,.tools,.legend{display:flex;align-items:center;gap:12px}#filters{padding:24px 0}label,select{background:white;border-radius:8px;border:1px solid #d4deec;height:44px;padding:0 13px}label{flex:1;color:var(--muted);gap:8px}input[type=search]{width:100%;outline:none;color:#142640;min-width:0}label:focus-within{outline:2px solid var(--blue)}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg width='14' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23445672' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px;text-overflow:ellipsis;min-width:0;max-width:180px}#options{width:58%}#options select{flex:1;width:0}#reset{color:var(--blue);padding:5px}article,.panel{background:white;border-radius:13px;border:1px solid var(--edge);box-shadow:0 2px 4px #15345504}article{padding:20px 24px 12px}h2{font-size:1.21rem;letter-spacing:-.5px}h3{font-size:1rem}.legend{font-size:.84rem;color:var(--muted);gap:17px}.legend span,.status,.line{display:inline-flex;align-items:center;gap:7px}.legend b,.status:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c)}.scroll{overflow:auto}.plot{position:relative;height:178px;min-width:890px;margin:0 32px 0 22px;background:linear-gradient(transparent 129px,#a3b4cc 129px 131px,transparent 131px)}.tick,.mark,.pin{position:absolute;transform:translateX(-50%)}.tick{top:144px;color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}.tick:before{content:"";position:absolute;left:50%;top:-13px;height:7px;border-left:1px solid #a3b4cc}.mark{width:16px;height:16px;border:2px solid white;border-radius:50%;z-index:2}.mark:hover,.mark:focus{outline:2px solid #6987ba;z-index:5}.pin{font-size:.81rem;white-space:nowrap;z-index:1;line-height:1.2}.stem{position:absolute;border-left:1px dashed #9fb1c8}.listbar{margin:24px 0 13px}.muted,small,footer{color:var(--muted);font-size:.875rem;font-weight:400}.listbar select{height:35px;background-color:transparent;border:none}.primary{background:var(--blue);color:white;border-radius:7px;padding:9px 14px}.primary:hover{background:#1147a9;color:white}table{border-collapse:collapse;width:100%;font-size:.91rem;text-align:left}td,th{padding:14px 15px;border-bottom:1px solid #e6ebf2}th{color:var(--muted);font-size:.81rem;background:#f9fbfd;font-weight:600;white-space:nowrap}tr:last-child td{border:none}td:first-child{width:42px;padding-right:0}td:nth-child(2){width:21%}td:nth-child(3){white-space:nowrap}td:nth-child(4){width:23%}td:nth-child(5){white-space:nowrap}tr[data-open]{cursor:pointer}tr[data-open]:hover,.selected{background:#f3f8ff}td button{text-align:left;font-weight:620}td small{display:block;font-size:.8rem}input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;vertical-align:middle}.band{display:inline-block;text-align:center;min-width:27px;padding:2px 6px;margin-right:4px;border-radius:5px;color:var(--ink);background:color-mix(in srgb,var(--c) 13%,white);font:bold .84rem/1.55 monospace}.status{--c:#8a99ac;font-size:.86rem;color:#536681}.status.Active{--c:#0ba67a;color:#077353}.status:before{width:7px;height:7px}.chev{color:#637897;font-size:1.25rem}dialog{border:none;margin:0 0 0 auto;width:min(565px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:0 30px 36px;color:inherit}dialog::backdrop{background:#071a3466}body:has(dialog[open]){overflow:hidden}#closeBtn{position:sticky;top:12px;float:right;border-radius:50%;width:33px;height:33px;font-size:1.6rem;background:#edf3fb}#detail{padding-top:35px}#detail h2{font-size:1.8rem;margin:14px 30px 4px 0}#detail p,article p{margin:8px 0 17px;color:#40526a}.spec{background:#f3f7fc;display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px;border-radius:9px;margin:20px 0}.spec small{display:block}.full{grid-column:1/-1}.refs a{display:block;margin:9px 0;font-size:.9rem;overflow-wrap:anywhere}.refs{margin-top:14px}.sources details{border-top:1px solid var(--edge);padding:12px 0}summary{font-weight:600}.cmp{display:grid;min-width:max-content}.cmp>div{width:278px;padding:16px;border-bottom:1px solid var(--edge);border-right:1px solid var(--edge);font-size:.92rem;overflow-wrap:anywhere}.cmp>div.key{position:sticky;left:0;background:#f4f8fd;width:160px;font-weight:600;color:#40526a}.cmp .head{background:#e9f1ff;font-weight:bold}.head button{float:right;font-size:1.2rem}.tools{flex-wrap:wrap}.empty{padding:35px;text-align:center}.empty button{margin:8px}footer.wrap{padding:26px 0 36px}.panel+.muted{margin-top:12px}[hidden]{display:none!important}
+@media(max-width:950px){#filters{flex-wrap:wrap}#options{order:3;width:100%}#options select{max-width:none}.hero canvas{right:-12%}.hero p{max-width:57vw}.listbar{flex-wrap:wrap;gap:10px}}
+@media(max-width:660px){.top{height:50px}.hero{height:172px;align-items:flex-start;padding-top:23px}.hero canvas{width:385px;height:128px;right:-92px;bottom:-5px;opacity:.68;mask-image:linear-gradient(90deg,transparent 20%,black 70%)}.hero p{font-size:.91rem;max-width:62vw}h1{font-size:clamp(1.6rem,8vw,2.15rem);letter-spacing:-1.2px}nav .flex{gap:18px}nav button{font-size:.86rem;height:50px;gap:4px}nav button:not(#download) i,#download span{display:none}#options{display:grid;grid-template-columns:1fr 1fr;gap:8px}#options select{width:100%}#filters{padding:15px 0}article{padding:15px 12px}.bar{flex-wrap:wrap;gap:10px}.legend{gap:10px}.plot{height:170px}.listbar{margin:17px 0 10px}.listbar .tools{gap:4px}.listbar select{padding-left:0}.listbar h2{font-size:1.08rem}td,th{padding:12px 9px}td:nth-child(2){min-width:130px}td:nth-child(4){min-width:160px}td:nth-child(7){min-width:115px}.cmp>div.key{width:104px;padding:9px;font-size:.8rem}.cmp>div{width:201px;padding:10px}dialog{padding:0 18px 30px}}
+</style>
+<header><div class="wrap top"><div class=brand><svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#55e2e0" stroke-width="1.8"><circle cx="18" cy="18" r="12"/><ellipse cx="18" cy="18" rx="19" ry="6" transform="rotate(-38 18 18)"/><circle cx="27" cy="10" r="3" fill="white" stroke="none"/></svg>Orbit Atlas</div><span class=private>Offline copy</span></div>
+<div class="wrap hero"><canvas id=art aria-hidden=true></canvas><div><h1>SAR Mission Explorer</h1><p>Trace the evolution of synthetic aperture radar from Seasat to NISAR.</p></div></div></header>
+<nav><div class="wrap flex"><button data-page="0"><i data-i="timeline"></i>Timeline</button><button data-page="1"><i data-i="compare"></i>Compare <span id=count>0</span></button><button data-page="2"><i data-i="book"></i>Sources</button><button id=download aria-label="Export CSV"><i data-i="download"></i><span>Export CSV</span></button></div></nav>
+<main class=wrap>
+<section id=filters><label><i data-i="search"></i><input type=search id=query aria-label="Search missions" placeholder="Search missions, technologies…"></label><div id=options></div><button id=reset>Reset</button></section>
+<div id=content></div></main>
+<dialog id=drawer><button id=closeBtn aria-label="Close details">×</button><div id=detail></div></dialog>
+<footer class=wrap>Reviewed 16 December 2026 · Selected missions and fleets · Launch dates in UTC<div style="margin-top:10px;font-weight:600;color:#243c59">© 2026 LAKSHAY SHARMA</div></footer>
+<script>
+{
+const c=document.querySelector('canvas'),g=c.getContext('2d')
+c.width=1500;c.height=500;g.scale(2,2)
+let seed=1,r=()=> (seed=seed*16807%2147483647)/2147483647
+for(let i=0;i<420;i++){g.fillStyle='rgba(179,222,255,'+r()*.55+')';g.fillRect(r()*750,r()*250,1,1)}
+function path(p,fill,stroke,l=1){g.beginPath();p.forEach(([x,y])=>g.lineTo(x,y));if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.lineWidth=l;g.strokeStyle=stroke;g.stroke()}}
+let prev=[]
+for(let z=0;z<97;z++){
+ let line=[]
+ for(let i=0;i<=265;i++){
+ let x=i*3-z*.96,y=181+z*1.18,u=x/63+z/29,v=x/37-z/16
+ let h=22*Math.sin(u)+12*Math.cos(v)+9*Math.cos(2*u+v)+5*Math.sin(v*3)+3*Math.cos(u*8+v*3)+2*Math.sin(x*.64-z*.36)
+ y-= (h+30)*(.28+.76*Math.pow(Math.sin(x/107+z/66),2))
+ line.push([x,y])
+ }
+ path([...line,[800,330],[-100,330]],'#0c233d')
+ path(line,null,'rgba(69,172,233,.72)',.58)
+ if(z)for(let i=0;i<line.length;i+=2)path([prev[i],line[i]],null,'#4f9eca',.36)
+ prev=line
+}
+let a=g.createLinearGradient(515,67,410,205);a.addColorStop(0,'#60ffff10');a.addColorStop(1,'#46fff688')
+path([[505,82],[538,91],[439,211],[280,183],[505,82]],a,'#65f8ff99',.9)
+path([[280,183],[439,211],[473,196],[322,170],[280,183]],'#49f7ec60','#70ffff')
+g.translate(524,78);g.rotate(-.32)
+for(let d of [-1,1]){
+ g.save();g.scale(d,1);path([[0,0],[43,0]],null,'#b6cbe2',5)
+ for(let i=0;i<3;i++){
+ let x=37+i*39
+ path([[x,-16],[x+37,-16],[x+31,17],[x-6,17],[x,-16]],'#174990','#b4defa',1)
+ for(let j=1;j<6;j++)path([[x+j*6,-16],[x+j*6-6,17]],null,'#6999d8',.6)
+ for(let j=1;j<4;j++)path([[x-j*1.5,j*8-16],[x+37-j*1.5,j*8-16]],null,'#9fc6eb',.6)
+ }
+ g.restore()
+}
+path([[-24,-14],[-11,-25],[28,-25],[16,-14]],'#fff1cb')
+path([[16,-14],[28,-25],[28,10],[16,22]],'#ae8242')
+g.fillStyle='#f1bb63';g.fillRect(-24,-14,40,36)
+for(let i=0;i<160;i++){g.fillStyle=['#ffe499','#c8842d','#fff2b2'][i%3];g.fillRect(r()*37-24,r()*34-14,3,2)}
+g.rotate(.6);g.fillStyle='#a8b7cb';g.fillRect(-41,5,79,13);g.fillStyle='#e0f0ff';g.fillRect(-41,5,79,5)
+for(let i=-40;i<=38;i+=6){g.fillStyle='#53677d';g.fillRect(i,5,1,13)}
+}
+
+</script><script>
+const data=[],add=rows=>data.push(...rows),reg=['ISRO · Spacecraft status register','https://www.isro.gov.in/ISRO_EN/SpacecraftMissions.html'],na='Unavailable',gov='Government';
+add([
+['RISAT-2','2009-04-20','India','ISRO','X','Ended',gov,'550 km at launch','Unavailable',na,'X-band radar supported disaster mapping through cloud.','Its 41° inclination limited high-latitude access.','RISAT-1 moved to a near-polar orbit and used C-band for crop and flood monitoring.','Changing wavelength changes the scattering response, complicating comparisons across missions.','Operations ended in September 2022. Re-entry followed on 30 October.',[['ISRO · RISAT-2','https://www.isro.gov.in/RISAT_2.html'],['USGS · X-SAR','https://pubs.usgs.gov/circ/1468/cir1468.pdf#page=216'],['ISRO · Disposal record','https://www.isro.gov.in/ISRO_EN/Indian_Space_Situational_Assessment_2022.html']]],
+['RISAT-1','2012-04-26','India','ISRO','C','Ended',gov,'536 km','25 days',na,'A 5.35 GHz radar enabled monsoon-season paddy monitoring.','A 25-day cycle could miss brief inundation between matching passes.','EOS-04 shortened the nominal repeat to 17 days for systematic medium-resolution mapping.','Flood peaks may still fall between passes. Check actual scene times.','ISRO lists the spacecraft as non-operational. Exact end date unavailable.',[reg,['ISRO · Mission specifications','https://new1.isro.gov.in/RISAT_1.html'],['NRSC · EOS-04 orbit','https://bhoonidhi.nrsc.gov.in/imgarchive/bhoonidhi_videos_help/EOS-04_Handbook.pdf#page=40']]],
+['Gaofen-3','2016-08-09','China','CNSA','C','Active',gov,'755 km design · 758 km registry','≈29 days',na,'Multiple polarizations and imaging modes support land and ocean mapping.','A single spacecraft has a long same-track interval.','GF-3 (02) and (03) added platforms for more frequent tasking.','An extra look can use another beam or angle. Confirm geometry before combining scenes.','WMO lists GF-3 as operational. WMO and USGS give 9 August UTC. Some sources use 10 August local time.',[['WMO · GF-3 status','https://space.oscar.wmo.int/satellites/view/gf_3'],['GF-3 payload design','https://pmc.ncbi.nlm.nih.gov/articles/PMC5677308/'],['WMO · GF-3 (02)','https://space.oscar.wmo.int/satellites/view/gf_3_02_or_csar_01'],['WMO · GF-3 (03)','https://space.oscar.wmo.int/satellites/view/gf_3_03_or_csar_02']]],
+['RISAT-2B','2019-05-22','India','ISRO','X','Active',gov,'557 km',na,na,'An Indian X-band SAR expanded radar imaging capacity.','X-band tends to respond to the upper canopy, limiting observation beneath dense vegetation.','NISAR adds longer L and S wavelengths to sample different parts of vegetation.','Penetration depends on moisture, structure and incidence angle.','ISRO lists RISAT-2B as operational.',[reg,['ISRO · Launch profile','https://www.isro.gov.in/media_isro/pdf/Missions/PSLVC46/PSLV_C46RISAT2B.pdf#page=6'],['ISRO · Radar band','https://www.isro.gov.in/media_isro/pdf/docs/UsefulLinks/ParliamentQuestions/budget_session_2019.pdf#page=46']]],
+['EOS-04 (RISAT-1A)','2022-02-14','India','ISRO','C','Active',gov,'524.87 km nominal','17 days','17 days ideal in MRS mode, subject to resources.','A 5.4 GHz C-band instrument continues the RISAT-1 record with a revised orbit.','A single frequency limits separation of vegetation and soil responses.','NISAR provides complementary L and S observations and a 12-day orbital repeat.','Different footprints and polarization modes require careful matching.','ISRO lists EOS-04 as operational. The 529 km injection altitude differs from the handbook orbit.',[reg,['NRSC · Orbit and coverage','https://bhoonidhi.nrsc.gov.in/imgarchive/bhoonidhi_videos_help/EOS-04_Handbook.pdf#page=40'],['NRSC · Radar design','https://www.nrsc.gov.in/nrscnew/assets/pdf/E04_handbook.pdf#page=15'],['ISRO · Injection','https://www.isro.gov.in/press_successfulpslv-c52.html']]],
+['Biomass','2025-04-29','Europe','ESA','P','Active',gov,'666 km','3 days within a stack','Track shifts between stacks. No continuous 3-day site series.','Fully polarimetric 435 MHz radar samples woody structure through forest canopy.','Tomography needs repeated observations with different baselines.','NISAR complements these stacks with regular L-band monitoring of change.','L-band cannot reproduce P-band sensitivity to woody biomass. Local validation remains essential.','ESA reports operational data distribution.',[['ESA · Mission','https://www.esa.int/et/missions/about-us/directorates/earth-observation-programmes/futureeo/biomass'],['ESA · Orbit strategy','https://eo4society.esa.int/wp-content/uploads/2026/04/02_Biomass_Mission_Overview-Klaus-Scipal.pdf#page=7'],['ESA · Data release','https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/esa-s-biomass-goes-live-with-data-now-open-to-all']]],
+['NISAR','2025-07-30','USA|India','NASA|ISRO','L|S','Active',gov,'747 km','12 days','≈6 days on average when ascending and descending looks are combined. Coverage depends on the observation plan.','SweepSAR combines a wide swath with fine spatial detail. L and S bands respond differently to vegetation and the ground.','Opposite passes view slopes from different angles. A six-day average cannot guarantee comparable polarimetric pairs.','NASA released validated L-band products in November 2026. Check the product version and calibration notes before change detection.','Layover and shadow persist on steep terrain. Match track, mode, polarization and valid pixels. Short events may still be missed.','NASA lists NISAR as active. ISRO released S-band products in July 2026. The two bands have different acquisition plans.',[['NASA · Mission and validation','https://science.nasa.gov/mission/nisar/'],['ISRO · Orbit and S-band operations','https://www.isro.gov.in/NISARS_Band_SAR_Data_Products_Release.html'],['NASA · Sampling interval','https://science.nasa.gov/svs/nisar-satellite-and-science/'],['NASA · Observation plan','https://science.nasa.gov/mission/nisar/data/'],['NASA · SweepSAR','https://science.nasa.gov/mission/nisar/sweepsar/'],['NASA · Calibration','https://science.nasa.gov/mission/nisar/calibration-and-validation/']]]
+])
+
+</script><script>
+add([
+ [
+  "Seasat",
+  "1978-06-27",
+  "USA",
+  "NASA",
+  "L",
+  "Ended",
+  "Government",
+  "800 km",
+  "17-day near-repeat initially, 3-day exact repeat from 8 Sep",
+  "Unavailable",
+  "L-band HH imaging at a fixed 23° look angle covered a 100 km swath.",
+  "One viewing angle and one polarization made scattering mechanisms difficult to separate.",
+  "SIR-A tested a larger off-nadir angle of 47°. SIR-B made the look angle adjustable.",
+  "Changing the look angle also changes backscatter, complicating comparison across dates.",
+  "A short circuit ended operations on 10 Oct 1978 after 105 days. The 27 Jun UTC launch was 26 Jun in California.",
+  [
+   [
+    "NASA JPL · Seasat",
+    "https://www.jpl.nasa.gov/missions/seasat/"
+   ],
+   [
+    "NASA · Orbit history, §5",
+    "https://ntrs.nasa.gov/api/citations/19830008558/downloads/19830008558.pdf#page=74"
+   ],
+   [
+    "TUM · Launch date",
+    "https://openadb.dgfi.tum.de/en/missions/seasat/"
+   ],
+   [
+    "NASA · Early SAR specifications, Table 1",
+    "https://ntrs.nasa.gov/api/citations/19880017160/downloads/19880017160.pdf#page=17"
+   ],
+   [
+    "JPL · Radar development",
+    "https://airsar.jpl.nasa.gov/documents/genairsar/radar.html"
+   ]
+  ]
+ ],
+ [
+  "SIR-A",
+  "1981-11-12",
+  "USA",
+  "NASA",
+  "L",
+  "Ended",
+  "Government",
+  "260 km (radar specification)",
+  "Not applicable · Shuttle campaign",
+  "STS-2 flight only",
+  "Shuttle Imaging Radar A imaged land in HH at a fixed 47° look angle.",
+  "The 50 km swath and fixed look angle limited coverage and comparisons across slopes.",
+  "SIR-B acquired multiple views by tilting its antenna.",
+  "A short Shuttle flight still precluded seasonal time series.",
+  "Columbia landed on 14 Nov 1981, ending the experiment.",
+  [
+   [
+    "NASA · STS-2",
+    "https://www.nasa.gov/mission/sts-2/"
+   ],
+   [
+    "NASA · Early SAR specifications, Table 1",
+    "https://ntrs.nasa.gov/api/citations/19880017160/downloads/19880017160.pdf#page=17"
+   ],
+   [
+    "JPL · Radar development",
+    "https://airsar.jpl.nasa.gov/documents/genairsar/radar.html"
+   ]
+  ]
+ ],
+ [
+  "SIR-B",
+  "1984-10-05",
+  "USA",
+  "NASA",
+  "L",
+  "Ended",
+  "Government",
+  "225 km (radar specification)",
+  "Not applicable · Shuttle campaign",
+  "STS-41G flight only",
+  "Shuttle Imaging Radar B varied the look angle from 15° to 60° for multi-angle studies.",
+  "Only L-band HH was available, so a change of view could not reveal cross-polarized scattering.",
+  "SIR-C/X-SAR added full polarimetry at L and C alongside X-band VV.",
+  "The X-band channel still lacked the full set of polarizations.",
+  "Challenger landed on 13 Oct 1984.",
+  [
+   [
+    "NASA · STS-41G",
+    "https://www.nasa.gov/mission/sts-41g/"
+   ],
+   [
+    "NASA JPL · SIR-B",
+    "https://www.jpl.nasa.gov/missions/shuttle-imaging-radar-b-sir-b/"
+   ],
+   [
+    "NASA · Early SAR specifications, Table 1",
+    "https://ntrs.nasa.gov/api/citations/19880017160/downloads/19880017160.pdf#page=17"
+   ],
+   [
+    "JPL · Radar development",
+    "https://airsar.jpl.nasa.gov/documents/genairsar/radar.html"
+   ]
+  ]
+ ],
+ [
+  "ERS-1",
+  "1991-07-17",
+  "Europe",
+  "ESA",
+  "C",
+  "Ended",
+  "Government",
+  "≈800 km",
+  "35 days nominal, also 3 and 168 days by phase",
+  "24 h between paired ERS-1 and ERS-2 passes during tandem operations",
+  "C-band VV images supported repeat-pass measurements of surface motion.",
+  "A 35-day separation allowed vegetation or snow to change and weaken the phase correlation.",
+  "ERS-2 followed ERS-1 by a day in tandem, reducing the time for changes between observations.",
+  "The one-day pair did not provide daily time series at every site.",
+  "A computer and gyro failure ended operations in March 2000.",
+  [
+   [
+    "ESA · ERS at a glance",
+    "https://www.esa.int/ga/missions/about-us/directorates/earth-observation-programmes/ers/ers-at-a-glance"
+   ],
+   [
+    "ESA · ERS interferometry",
+    "https://step.esa.int/docs/tutorials/S1TBX%20Stripmap%20Interferometry%20with%20ERS%20Tutorial.pdf#page=2"
+   ],
+   [
+    "ESA · ERS orbit phases",
+    "https://eo4society.esa.int/wp-content/uploads/2025/01/Radar_Altimetry_Tutorial.pdf#page=234"
+   ]
+  ]
+ ],
+ [
+  "JERS-1",
+  "1992-02-11",
+  "Japan",
+  "NASDA|MITI",
+  "L",
+  "Ended",
+  "Government",
+  "568 km",
+  "44 days",
+  "Unavailable",
+  "Fuyo-1 surveyed land with an L-band HH radar and a 75 km swath.",
+  "Single polarization limited separation of canopy and ground scattering.",
+  "ALOS provided dual and experimental quad polarization as well as a wide ScanSAR mode.",
+  "The additional modes did not shorten the repeat cycle. ALOS took 46 days.",
+  "Japan’s GSI records the end of operations on 12 Oct 1998.",
+  [
+   [
+    "JAXA · JERS-1 orbit",
+    "https://www.eorc.jaxa.jp/ALOS/en/jers-1/j1_about_e.htm"
+   ],
+   [
+    "GSI · Japanese SAR satellites",
+    "https://vldb.gsi.go.jp/sokuchi/sar/mechanism/satellite01-e.html"
+   ],
+   [
+    "JAXA · L-band sensor comparison",
+    "https://www.eorc.jaxa.jp/ALOS/conf/workshop/jg-sar_ws/s1/02_Shimada.pdf#page=9"
+   ]
+  ]
+ ],
+ [
+  "SIR-C/X-SAR",
+  "1994-04-09",
+  "USA|Germany|Italy",
+  "NASA|DLR|ASI",
+  "L|C|X",
+  "Ended",
+  "Government",
+  "224 km / 222 km (STS-59 / STS-68)",
+  "Not applicable · Shuttle campaign",
+  "Two campaigns, April and September–October 1994",
+  "Endeavour combined L- and C-band quad polarization with X-band VV to compare scattering across wavelengths.",
+  "Elevation mapping with separate passes depended on the surface staying sufficiently stable between observations.",
+  "SRTM adapted the hardware with a second receiving antenna for single-pass elevation mapping.",
+  "SRTM omitted L-band and did not continue the three-band seasonal experiments.",
+  "The second flight launched on 30 Sep and landed on 11 Oct 1994.",
+  [
+   [
+    "NASA JPL · Two flights",
+    "https://www.jpl.nasa.gov/missions/spaceborne-imaging-radar-c-x-band-synthetic-aperture-radar-sir-c-x-sar/"
+   ],
+   [
+    "NASA · STS-68",
+    "https://www.nasa.gov/mission/sts-68/"
+   ],
+   [
+    "NASA · Flight altitudes, pp. 491 and 500 of PDF",
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v7.pdf#page=491"
+   ],
+   [
+    "JPL · Radar development",
+    "https://airsar.jpl.nasa.gov/documents/genairsar/radar.html"
+   ],
+   [
+    "DLR · SRTM instrument and coverage",
+    "https://www.dlr.de/en/eoc/research-transfer/topics/missions/srtm"
+   ]
+  ]
+ ],
+ [
+  "ERS-2",
+  "1995-04-21",
+  "Europe",
+  "ESA",
+  "C",
+  "Ended",
+  "Government",
+  "≈800 km",
+  "35 days",
+  "24 h pairing with ERS-1 during tandem operations",
+  "A second C-band radar enabled closely spaced image pairs with ERS-1.",
+  "The VV-only image mode offered limited polarization information across an approximately 100 km swath.",
+  "Envisat ASAR added alternating polarization and a separate wide-swath mode.",
+  "The wide-swath mode traded fine spatial detail for area coverage.",
+  "ESA retired ERS-2 in 2011. Atmospheric reentry followed on 21 Feb 2024.",
+  [
+   [
+    "ESA · ERS at a glance",
+    "https://www.esa.int/ga/missions/about-us/directorates/earth-observation-programmes/ers/ers-at-a-glance"
+   ],
+   [
+    "ESA · ERS interferometry",
+    "https://step.esa.int/docs/tutorials/S1TBX%20Stripmap%20Interferometry%20with%20ERS%20Tutorial.pdf#page=2"
+   ],
+   [
+    "ESA · ASAR modes and coverage",
+    "https://climate.esa.int/media/documents/D2_2_Algorithm_Theoretical_Basis_Document_ATBD_V5.0_20231219.pdf#page=39"
+   ]
+  ]
+ ],
+ [
+  "SRTM",
+  "2000-02-11",
+  "USA|Germany|Italy",
+  "NASA|NGA|DLR|ASI",
+  "C|X",
+  "Ended",
+  "Government",
+  "233 km",
+  "Not applicable · Shuttle campaign",
+  "One 11-day mapping campaign",
+  "The Shuttle Radar Topography Mission used a 60 m mast to measure height with two antennas in one pass.",
+  "C-band coverage extended from about 54° S to 60° N. The narrower X-band swath left additional gaps.",
+  "TanDEM-X used two satellites in formation to extend elevation mapping to the polar regions.",
+  "A global elevation mosaic combines observations from different dates, limiting its use for dating rapid changes.",
+  "Endeavour completed the mission on 22 Feb 2000.",
+  [
+   [
+    "NASA JPL · SRTM",
+    "https://www.jpl.nasa.gov/missions/shuttle-radar-topography-mission-srtm/"
+   ],
+   [
+    "NASA · Mission dates and leads",
+    "https://www.earthdata.nasa.gov/s3fs-public/2025-05/SRTM_Quick_Guide.pdf"
+   ],
+   [
+    "DLR · SRTM instrument and coverage",
+    "https://www.dlr.de/en/eoc/research-transfer/topics/missions/srtm"
+   ],
+   [
+    "DLR · TanDEM-X PolarDEM",
+    "https://www.dlr.de/en/eoc/research-transfer/projects-missions/tandem-x-polardem"
+   ]
+  ]
+ ],
+ [
+  "Envisat",
+  "2002-03-01",
+  "Europe",
+  "ESA",
+  "C",
+  "Ended",
+  "Government",
+  "≈800 km, then ≈783 km",
+  "35 days until Oct 2010, then 30 days",
+  "Multiple wide-swath views per cycle possible, depending on location",
+  "ASAR offered alternating polarization and a 405 km wide-swath mode at 150 m resolution.",
+  "Wide coverage sacrificed detail, and even the shorter 30-day repeat could miss rapid changes.",
+  "Sentinel-1 shortened the repeat to 12 days per spacecraft, or 6 days with a phased pair.",
+  "Identical mode, polarization and track still need checking for each time series.",
+  "ESA declared the mission over on 9 May 2012.",
+  [
+   [
+    "ESA · Envisat",
+    "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/envisat"
+   ],
+   [
+    "ESA · ASAR modes and coverage",
+    "https://climate.esa.int/media/documents/D2_2_Algorithm_Theoretical_Basis_Document_ATBD_V5.0_20231219.pdf#page=39"
+   ],
+   [
+    "ESA · Orbit comparison",
+    "https://eo4society.esa.int/wp-content/uploads/2020/05/SAR-Flood_AMouratidis_theory_2016.pdf#page=26"
+   ],
+   [
+    "ESA · Sentinel-1",
+    "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/facts-and-figures"
+   ]
+  ]
+ ],
+ [
+  "ALOS",
+  "2006-01-24",
+  "Japan",
+  "JAXA",
+  "L",
+  "Ended",
+  "Government",
+  "692 km",
+  "46 days",
+  "Mode and season dependent. The plan allocated 1–2 global fine-beam HH observations per year.",
+  "Daichi’s PALSAR added dual and experimental quad polarization and wide-area ScanSAR to Japan’s L-band observations.",
+  "The 46-day repeat and seasonal mode schedule limited matching pairs for sudden events.",
+  "ALOS-2 shortened the cycle to 14 days and improved spatial resolution and coverage.",
+  "A 14-day orbital repeat still allows short-lived floods to pass between matching images.",
+  "Observations stopped in April 2011. GSI dates the end of operations to 12 May 2011.",
+  [
+   [
+    "CEOS · ALOS mission",
+    "https://database.eohandbook.com/database/missionsummary.aspx?missionID=242"
+   ],
+   [
+    "GSI · Japanese SAR satellites",
+    "https://vldb.gsi.go.jp/sokuchi/sar/mechanism/satellite01-e.html"
+   ],
+   [
+    "JAXA · L-band sensor comparison",
+    "https://www.eorc.jaxa.jp/ALOS/conf/workshop/jg-sar_ws/s1/02_Shimada.pdf#page=9"
+   ],
+   [
+    "JAXA · PALSAR observation strategy",
+    "https://www.eorc.jaxa.jp/ALOS/en/obs/palsar_strat.htm"
+   ]
+  ]
+ ]
+]);
+
+</script><script>
+add([
+ [
+  "RADARSAT-1",
+  "1995-11-04",
+  "Canada",
+  "CSA",
+  "C",
+  "Ended",
+  "Government",
+  "793–821 km",
+  "24 days",
+  "Unavailable",
+  "ScanSAR Wide covered 500 km at 100 m resolution.",
+  "HH alone could not measure cross-polarized returns.",
+  "RADARSAT-2 added quad polarization for finer discrimination of surface types.",
+  "Quad polarization reduces swath compared with wide-area scans.",
+  "CSA records decommissioning on 29 March 2013.",
+  [
+   [
+    "CSA · Program history",
+    "https://www.asc-csa.gc.ca/eng/satellites/service-desk/radarsat-program.asp"
+   ],
+   [
+    "CSA · Radar modes and orbits",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp"
+   ],
+   [
+    "CSA · Exact repeat cycles",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/faq.asp"
+   ]
+  ]
+ ],
+ [
+  "RADARSAT-2",
+  "2007-12-14",
+  "Canada",
+  "CSA|MDA",
+  "C",
+  "Active",
+  "Partnership",
+  "798 km",
+  "24 days",
+  "500 km swath: 2–3 days at equator, daily north of 70° N.",
+  "Left and right viewing expanded access. Quad-pol modes record all four channels.",
+  "A different viewing angle may give an earlier image but breaks same-track continuity.",
+  "Three RCM spacecraft shortened the exact repeat to four days.",
+  "RCM’s 20 km quad-pol swath limits regional mapping.",
+  "CSA lists this public–private mission as active in its mission profile.",
+  [
+   [
+    "CSA · Mission status",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat2/about.asp"
+   ],
+   [
+    "CSA · Coverage access",
+    "https://www.asc-csa.gc.ca/pdf/eng/satellites/radarsat2/radarsat2-rendement-eng.pdf#page=1"
+   ],
+   [
+    "CSA · Radar modes and orbits",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp"
+   ],
+   [
+    "CSA · Exact repeat cycles",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/faq.asp"
+   ]
+  ]
+ ],
+ [
+  "RADARSAT Constellation Mission (RCM)",
+  "2019-06-12",
+  "Canada",
+  "CSA",
+  "C",
+  "Active",
+  "Government",
+  "586–615 km",
+  "12 days solo · 4 days as a trio",
+  "Daily on average globally for several modes.",
+  "Three spacecraft support compact polarimetry and frequent same-track imaging.",
+  "The 500 km swath has 100 m resolution. The 3 m mode covers only 20 km.",
+  "ALOS-4 demonstrated 200 km coverage at 3 m resolution in L-band.",
+  "Changing wavelength complicates direct comparison with RCM’s C-band record.",
+  "CSA lists the three-satellite mission as active.",
+  [
+   [
+    "CSA · Mission status",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/what-is-rcm.asp"
+   ],
+   [
+    "CSA · Radar modes and orbits",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp"
+   ],
+   [
+    "CSA · Exact repeat cycles",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/faq.asp"
+   ],
+   [
+    "CSA · Coverage and access",
+    "https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/characteristics.asp"
+   ],
+   [
+    "JAXA · Stripmap coverage comparison",
+    "https://global.jaxa.jp/projects/sat/alos2/pdf/daichi2_SolutionBook_3rd_En.pdf#page=13"
+   ]
+  ]
+ ],
+ [
+  "Sentinel-1A",
+  "2014-04-03",
+  "Europe",
+  "ESA|European Commission",
+  "C",
+  "Ended",
+  "Government",
+  "693 km",
+  "12 days solo · 6 days paired",
+  "Pair, either direction: ~3 days at equator, <1 day in Arctic.",
+  "TOPS beam steering supports wide-area, dual-polarization imaging.",
+  "One spacecraft required 12 days to repeat its track.",
+  "Sentinel-1B halved the paired cycle to six days in 2016.",
+  "The six-day cycle depended on two functioning spacecraft.",
+  "Copernicus confirmed the end of operations on 30 June 2026.",
+  [
+   [
+    "ESA · Launch record",
+    "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1"
+   ],
+   [
+    "Copernicus · Orbit and instruments",
+    "https://sentiwiki.copernicus.eu/web/s1-mission"
+   ],
+   [
+    "Copernicus · End of operations",
+    "https://sentinels.copernicus.eu/web/sentinel/-/copernicus-sentinel%E2%80%911a-satellite-end-of-operations-after-12-years-of-service"
+   ]
+  ]
+ ],
+ [
+  "Sentinel-1B",
+  "2016-04-25",
+  "Europe",
+  "ESA|European Commission",
+  "C",
+  "Ended",
+  "Government",
+  "693 km",
+  "12 days solo · 6 days paired",
+  "Pair, either direction: ~3 days at equator, <1 day in Arctic.",
+  "Orbital phasing with 1A provided a six-day repeat for interferometry.",
+  "An electronics failure in December 2021 interrupted paired coverage.",
+  "Sentinel-1C restored paired operation with 1A before the C/D handover.",
+  "New acquisitions cannot fill historical gaps in the time series.",
+  "Radar data stopped on 23 December 2021. ESA ended the mission in August 2022.",
+  [
+   [
+    "ESA · Launch record",
+    "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1"
+   ],
+   [
+    "Copernicus · Orbit and instruments",
+    "https://sentiwiki.copernicus.eu/web/s1-mission"
+   ],
+   [
+    "ESA · Instrument failure",
+    "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/mission-ends-for-copernicus-sentinel-1b-satellite"
+   ],
+   [
+    "Copernicus · Replenishment",
+    "https://sentinels.copernicus.eu/-/sentinel-1c/1d-final-orbital-configuration-achieved"
+   ]
+  ]
+ ],
+ [
+  "Sentinel-1C",
+  "2024-12-05",
+  "Europe",
+  "ESA|European Commission",
+  "C",
+  "Active",
+  "Government",
+  "693 km",
+  "12 days solo · 6 days paired",
+  "Pair, either direction: ~3 days at equator, <1 day in Arctic.",
+  "An onboard AIS receiver complements radar observations of ships.",
+  "Retirement of 1A would have left 1C alone on a 12-day cycle.",
+  "Sentinel-1D preserved the six-day paired cycle through the 2026 handover.",
+  "The C/D repeat calendar shifted by one day from A/B. Check track dates before joining time series.",
+  "C/D pairing confirmed 24 June 2026. December 2026 acquisition plans cover both units.",
+  [
+   [
+    "ESA · Launch record",
+    "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1"
+   ],
+   [
+    "Copernicus · Orbit and instruments",
+    "https://sentiwiki.copernicus.eu/web/s1-mission"
+   ],
+   [
+    "Copernicus · C/D configuration",
+    "https://sentinels.copernicus.eu/-/sentinel-1c/1d-final-orbital-configuration-achieved"
+   ],
+   [
+    "Copernicus · Acquisition plans",
+    "https://sentinels.copernicus.eu/web/sentinel/copernicus/sentinel-1/acquisition-plans"
+   ]
+  ]
+ ],
+ [
+  "Sentinel-1D",
+  "2025-11-04",
+  "Europe",
+  "ESA|European Commission",
+  "C",
+  "Active",
+  "Government",
+  "693 km",
+  "12 days solo · 6 days paired",
+  "Pair, either direction: ~3 days at equator, <1 day in Arctic.",
+  "The C/D pair maintains wide-swath C-band imaging and vessel monitoring.",
+  "Standard interferometric wide-swath resolution is about 5 × 20 m. Narrow features can blend together.",
+  "ESA’s planned Sentinel-1 Next Generation targets 5 × 5 m and broader coverage.",
+  "The target is prospective. More spatial detail alone cannot capture events between passes.",
+  "C/D pairing confirmed 24 June 2026. December 2026 acquisition plans cover both units.",
+  [
+   [
+    "ESA · Launch record",
+    "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1"
+   ],
+   [
+    "Copernicus · Orbit and instruments",
+    "https://sentiwiki.copernicus.eu/web/s1-mission"
+   ],
+   [
+    "Copernicus · C/D configuration",
+    "https://sentinels.copernicus.eu/-/sentinel-1c/1d-final-orbital-configuration-achieved"
+   ],
+   [
+    "Copernicus · Acquisition plans",
+    "https://sentinels.copernicus.eu/web/sentinel/copernicus/sentinel-1/acquisition-plans"
+   ],
+   [
+    "ESA · Next Generation targets",
+    "https://www.esa.int/ESA_Multimedia/Images/2026/06/Sentinel-1_Next_Generation"
+   ]
+  ]
+ ],
+ [
+  "ALOS-2",
+  "2014-05-24",
+  "Japan",
+  "JAXA",
+  "L",
+  "Active",
+  "Government",
+  "628 km",
+  "14 days",
+  "Varies by beam and observation plan.",
+  "PALSAR-2 offers spotlight, stripmap and ScanSAR modes.",
+  "At 3 m resolution, each stripmap pass covers just 50 km across track.",
+  "ALOS-4 widened the 3 m strip to 200 km while retaining the 14-day orbit cycle.",
+  "Wider coverage does not shorten the same-track orbital cycle.",
+  "JAXA lists ALOS-2 in operation and updated its global plan on 8 October 2026.",
+  [
+   [
+    "JAXA · PALSAR-2 specifications",
+    "https://global.jaxa.jp/projects/sat/alos2/pdf/daichi2_SolutionBook_3rd_En.pdf#page=6"
+   ],
+   [
+    "JAXA · Satellites in operation",
+    "https://global.jaxa.jp/projects/sat/index.html"
+   ],
+   [
+    "JAXA · Observation plan",
+    "https://www.eorc.jaxa.jp/ALOS/en/alos-2/obs/pal2_w_cycle_e.htm"
+   ],
+   [
+    "JAXA · Stripmap coverage comparison",
+    "https://global.jaxa.jp/projects/sat/alos2/pdf/daichi2_SolutionBook_3rd_En.pdf#page=13"
+   ]
+  ]
+ ],
+ [
+  "ALOS-4",
+  "2024-07-01",
+  "Japan",
+  "JAXA",
+  "L",
+  "Active",
+  "Government",
+  "628 km",
+  "14 days",
+  "Varies by beam and observation plan.",
+  "PALSAR-3 covers a 200 km strip at 3 m resolution.",
+  "A single L-band observation cannot measure how a target scatters at a second frequency.",
+  "NISAR combines L- and S-band instruments on one platform.",
+  "S-band coverage is limited to India and selected regions elsewhere.",
+  "JAXA lists ALOS-4 in operation and updated its thematic observation map on 21 October 2026.",
+  [
+   [
+    "JAXA · Launch record",
+    "https://global.jaxa.jp/projects/result.html"
+   ],
+   [
+    "JAXA · Satellites in operation",
+    "https://global.jaxa.jp/projects/sat/index.html"
+   ],
+   [
+    "JAXA · Stripmap coverage comparison",
+    "https://global.jaxa.jp/projects/sat/alos2/pdf/daichi2_SolutionBook_3rd_En.pdf#page=13"
+   ],
+   [
+    "JAXA · Observation strategy",
+    "https://www.eorc.jaxa.jp/ALOS/en/alos-4/obs/pal3_obs_supersites_e.htm"
+   ],
+   [
+    "NASA · NISAR coverage",
+    "https://science.nasa.gov/mission/nisar/mission-overview/"
+   ]
+  ]
+ ],
+ [
+  "SAOCOM 1A",
+  "2018-10-08",
+  "Argentina",
+  "CONAE",
+  "L",
+  "Active",
+  "Government",
+  "620 km",
+  "16 days solo · 8 days paired",
+  "8-day global coverage potential in wide-swath mode only.",
+  "L-band modes include single, dual and quad polarization.",
+  "A 16-day solo cycle can miss short-lived changes in soil moisture.",
+  "SAOCOM 1B cut the paired repeat to eight days.",
+  "Narrower imaging modes can require longer to cover a region.",
+  "WMO lists operational status. Launch was 8 October 2018 UTC, 7 October locally.",
+  [
+   [
+    "WMO · Status and UTC launch",
+    "https://space.oscar.wmo.int/satellites/view/saocom_1a"
+   ],
+   [
+    "CONAE · Modes and cycles",
+    "https://www.argentina.gob.ar/ciencia/conae/misiones-espaciales/saocom/caracteristicas-tecnicas"
+   ],
+   [
+    "CONAE · Orbit",
+    "https://www.argentina.gob.ar/noticias/el-saocom-1b-alcanzo-su-orbita-definitiva"
+   ],
+   [
+    "WMO · Coverage by mode",
+    "https://space.oscar.wmo.int/instruments/view/sar_l"
+   ],
+   [
+    "CONAE · Local launch date",
+    "https://www.argentina.gob.ar/ciencia/conae/misiones-espaciales/saocom"
+   ]
+  ]
+ ],
+ [
+  "SAOCOM 1B",
+  "2020-08-30",
+  "Argentina",
+  "CONAE",
+  "L",
+  "Active",
+  "Government",
+  "620 km",
+  "16 days solo · 8 days paired",
+  "8-day global coverage potential in wide-swath mode only.",
+  "The second spacecraft completed Argentina’s L-band pair.",
+  "Matching two satellites in one band improves sampling but adds no second wavelength.",
+  "NISAR introduced complementary S-band observations alongside L-band.",
+  "NISAR’s dual-frequency coverage is regional and its 12-day repeat is longer than the SAOCOM pair’s.",
+  "WMO lists operational status. Its projected lifetime through at least 2026 is an estimate.",
+  [
+   [
+    "WMO · Status and launch",
+    "https://space.oscar.wmo.int/satellites/view/saocom_1b"
+   ],
+   [
+    "CONAE · Modes and cycles",
+    "https://www.argentina.gob.ar/ciencia/conae/misiones-espaciales/saocom/caracteristicas-tecnicas"
+   ],
+   [
+    "CONAE · Orbit",
+    "https://www.argentina.gob.ar/noticias/el-saocom-1b-alcanzo-su-orbita-definitiva"
+   ],
+   [
+    "WMO · Coverage by mode",
+    "https://space.oscar.wmo.int/instruments/view/sar_l"
+   ],
+   [
+    "NASA · NISAR coverage",
+    "https://science.nasa.gov/mission/nisar/mission-overview/"
+   ]
+  ]
+ ]
+]);
+
+</script><script>
+add([
+  [
+    "COSMO-SkyMed (CSK)",
+    "2007-06-08",
+    "Italy",
+    "ASI|Italian Ministry of Defence",
+    "X",
+    "Active",
+    "Government",
+    "619.6 km",
+    "16 days per satellite",
+    "A few hours possible across the system (ASI).",
+    "Four first-generation satellites supported spotlight, stripmap and ScanSAR imaging.",
+    "The finest detail covered small scenes. First-generation modes also limited polarimetric sampling.",
+    "COSMO-SkyMed Second Generation added simultaneous quad-polarization imaging in a dedicated mode.",
+    "Wider swaths still sacrifice detail. Check polarization and mode compatibility before comparing generations.",
+    "ASI confirmed CSK-2 operations on 3 Jun 2026. CSK-1 launched on 7 Jun local time, 8 Jun UTC.",
+    [
+      [
+        "NASA · UTC launch",
+        "https://nssdc.gsfc.nasa.gov/spacewarn/spx644.html"
+      ],
+      [
+        "e-GEOS · orbit and acquisition modes",
+        "https://backoffice.e-geos.it/wp-content/uploads/2022/09/cosmo-skymed-faq.pdf#page=7"
+      ],
+      [
+        "ASI · programme and upgrades",
+        "https://www.asi.it/en/earth-science/cosmo-skymed/"
+      ],
+      [
+        "ASI · CSK-2 operations",
+        "https://www.asi.it/en/2026/06/historic-milestone-in-space-italian-cosmo-skymed-2-satellite-reaches-100000-orbits/"
+      ]
+    ]
+  ],
+  [
+    "TerraSAR-X",
+    "2007-06-15",
+    "Germany",
+    "DLR|Airbus",
+    "X",
+    "Active",
+    "Partnership",
+    "514 km",
+    "11 days",
+    "About 2.5 days for suitable viewing angles (published estimate).",
+    "A steerable 9.65 GHz antenna provides multiple swaths and sub-metre detail in selected modes.",
+    "A single satellite needs separate passes to measure height by interferometry. Changes between passes reduce coherence.",
+    "TanDEM-X added a second receiver in formation for simultaneous observations from two positions.",
+    "Radar shadow and layover still hide parts of steep terrain.",
+    "DLR described both spacecraft operating in formation on 27 Nov 2026.",
+    [
+      [
+        "DLR · launch and orbit",
+        "https://www.dlr.de/en/eoc/research-transfer/topics/missions/terrasar-x"
+      ],
+      [
+        "Geiß and Taubenböck · access estimate",
+        "https://elib.dlr.de/83423/1/2013_Gei%C3%9F_Taubenboeck_NaturalHazards.pdf#page=15"
+      ],
+      [
+        "DLR · formation status",
+        "https://www.dlr.de/en/research-and-transfer/projects-and-missions/tandem-x"
+      ]
+    ]
+  ],
+  [
+    "TanDEM-X",
+    "2010-06-21",
+    "Germany",
+    "DLR|Airbus",
+    "X",
+    "Active",
+    "Partnership",
+    "514 km",
+    "11 days",
+    "Simultaneous pair with TerraSAR-X in bistatic mode. Independent revisit unavailable.",
+    "Single-pass interferometry at 9.65 GHz enabled a global digital elevation model.",
+    "The original elevation model combines observations from multiple dates, obscuring when a change occurred.",
+    "TanDEM-X repeated the global survey from 2017 to produce elevation change maps.",
+    "Two survey epochs cannot pinpoint an event date. Changes in vegetation and snow penetration can mimic height changes.",
+    "DLR marked the mission active in its 27 Nov 2026 update.",
+    [
+      [
+        "DLR · orbit factsheet",
+        "https://tandemx-science.dlr.de/cgi-bin/wcm.pl?page=TDM-Factsheet"
+      ],
+      [
+        "DLR · mission and status",
+        "https://www.dlr.de/en/research-and-transfer/projects-and-missions/tandem-x"
+      ],
+      [
+        "DLR · elevation change caveats",
+        "https://geoservice.dlr.de/web/dataguide/tdm30/"
+      ]
+    ]
+  ],
+  [
+    "ICEYE",
+    "2018-01-12",
+    "Finland",
+    "ICEYE",
+    "X",
+    "Active",
+    "Commercial",
+    "560–580 km (2025 fleet profile)",
+    "1 day on selected repeat tracks",
+    "Multiple passes per day possible, depending on location and tasking.",
+    "ICEYE-X1 demonstrated small-satellite SAR. The fleet combines electronic beam steering with multiple imaging modes.",
+    "Frequent passes can view the same site at different angles, changing apparent brightness.",
+    "ICEYE added daily repeat tracks using orbital adjustments for more consistent viewing geometry.",
+    "The daily geometry only applies to designated tracks. Acquisitions still depend on scheduling.",
+    "ICEYE reported two additional fleet satellites on 4 Dec 2026. Status covers the service, including successors to X1.",
+    [
+      [
+        "ICEYE · first launch",
+        "https://www.iceye.com/newsroom/press-releases/iceye-successfully-launches-worlds-first-sar-microsatellite-and-establishes-finlands-first-commercial-satellite"
+      ],
+      [
+        "ICEYE · orbit profile",
+        "https://www.iceye.com/hubfs/ICEYE_PressKit.pdf?hsLang=en#page=1"
+      ],
+      [
+        "ICEYE · daily tracks",
+        "https://www.iceye.com/technology"
+      ],
+      [
+        "ICEYE · access opportunities",
+        "https://www.iceye.com/persistent-monitoring"
+      ],
+      [
+        "ICEYE · fleet update",
+        "https://www.iceye.com/newsroom/press-releases/three-new-iceye-satellites-including-one-for-mda-chorus-successfully-launched"
+      ]
+    ]
+  ],
+  [
+    "Capella Space",
+    "2018-12-03",
+    "USA",
+    "Capella Space",
+    "X",
+    "Active",
+    "Commercial",
+    "615 km (Acadia-3 target orbit)",
+    "3 days on designated InSAR tracks",
+    "Under 3 hours in selected regions (operator claim).",
+    "The programme began with Denali and developed a fleet in sun-synchronous and mid-inclination orbits.",
+    "Early tasking could approximate scene framing without exactly repeating the ground track.",
+    "Capella introduced repeat-track collections in 2026 and demonstrated 18 scenes at three-day intervals with C14.",
+    "Changing vegetation can still reduce coherence. The regional access claim does not describe the InSAR cycle.",
+    "Capella published C-21 and C-22 first imagery on 30 Oct 2026.",
+    [
+      [
+        "Capella · Denali history",
+        "https://www.capellaspace.com/our-mission"
+      ],
+      [
+        "Rocket Lab · Acadia-3 orbit",
+        "https://www.rocketlabusa.com/assets/Uploads/FINAL-RL-F51-Capella-Press-Kit.pdf#page=2"
+      ],
+      [
+        "Capella · earlier framing limits",
+        "https://support.capellaspace.com/geometrically-similar-collects"
+      ],
+      [
+        "Capella · C14 time series",
+        "https://www.capellaspace.com/resources/constellation-reliability-why-orbital-precision-defines-reliable-sar-data"
+      ],
+      [
+        "Capella · InSAR service",
+        "https://support.capellaspace.com/capella-launches-commercial-insar-data-capabilities"
+      ],
+      [
+        "Capella · regional opportunities",
+        "https://www.capellaspace.com/?page_id=3179"
+      ],
+      [
+        "Capella · fleet imagery",
+        "https://www.capellaspace.com/resources/capella-space-reveals-first-light-imagery-from-c-21-and-c-22-catch-me-if-you-can-mission"
+      ]
+    ]
+  ],
+  [
+    "COSMO-SkyMed Second Generation (CSG)",
+    "2019-12-18",
+    "Italy",
+    "ASI|Italian Ministry of Defence",
+    "X",
+    "Active",
+    "Government",
+    "619.6 km",
+    "16 days per satellite",
+    "A few hours possible across the combined COSMO system. CSG-only interval unavailable.",
+    "CSG combines very fine spotlight imagery, wide-area modes and a dedicated quad-polarization mode.",
+    "A single CSG spacecraft cannot provide short-interval access across all regions.",
+    "Adding CSG-2 and CSG-3 increased the number of potential imaging passes.",
+    "Additional satellites do not shorten the individual orbital cycle. Compatible quad-polarization acquisitions depend on scheduling.",
+    "ASI lists CSG as operational and reported first images from CSG-3 in Jan 2026.",
+    [
+      [
+        "ASI · generations and status",
+        "https://www.asi.it/en/earth-science/cosmo-skymed/"
+      ],
+      [
+        "ASI · CSG orbit and modes",
+        "https://www.asi.it/wp-content/uploads/2021/03/CSG-Mission-and-Products-Description-defpdf.pdf#page=15"
+      ],
+      [
+        "ASI · CSG-3 images",
+        "https://www.asi.it/en/2026/01/first-look-at-earth-from-the-cosmo-skymed-fm3-satellite/"
+      ]
+    ]
+  ],
+  [
+    "Synspective StriX",
+    "2020-12-15",
+    "Japan",
+    "Synspective",
+    "X",
+    "Active",
+    "Commercial",
+    "500 km or higher",
+    "Unavailable",
+    "Daily visits possible according to Synspective.",
+    "The 9.65 GHz fleet offers stripmap, sliding spotlight and staring spotlight modes.",
+    "Fine single-look imagery can show strong speckle that obscures surface patterns.",
+    "StriX Spotlight Enhanced averages three azimuth looks to reduce speckle.",
+    "The enhanced product sacrifices fine detail and is distributed as detected imagery without complex phase.",
+    "Synspective published March 2026 imagery and reported its 14th deployment on 27 Nov 2026. The first mission ended in 2022.",
+    [
+      [
+        "Synspective · launch history",
+        "https://www.synspective.com/satellite/launch-mission/"
+      ],
+      [
+        "Synspective · orbit and mode examples",
+        "https://www.synspective.com/data/synspective-sar-data/"
+      ],
+      [
+        "Synspective · deployment update",
+        "https://www.synspective.com/news/14th_launch/"
+      ]
+    ]
+  ],
+  [
+    "Umbra",
+    "2021-06-30",
+    "USA",
+    "Umbra",
+    "X",
+    "Active",
+    "Commercial",
+    "500 km (WMO reference)",
+    "Unavailable",
+    "Unavailable as a fixed interval. Canopy calculates feasible windows per request.",
+    "Small X-band satellites provide high-resolution, on-demand SAR imagery.",
+    "A single monostatic image samples one transmitter and receiver geometry.",
+    "Umbra demonstrated a tandem pair in 2024 with two receivers observing the same transmission from different positions.",
+    "Simultaneous views provide angular diversity but do not add a second observation date.",
+    "On 16 Nov 2026 Umbra reported first images from Umbra-13 and Umbra-14.",
+    [
+      [
+        "WMO OSCAR · orbit and launch",
+        "https://space.oscar.wmo.int/satellites/view/umbra"
+      ],
+      [
+        "Umbra · bistatic demonstration",
+        "https://umbra.space/blog/umbra-unveils-bistatic-sar-data-from-its-tandem-pair-of-satellites/"
+      ],
+      [
+        "Umbra · tasking windows",
+        "https://docs.canopy.umbra.space/docs/feasibility"
+      ],
+      [
+        "Umbra · fleet status",
+        "https://umbra.space/blog/umbra-to-launch-next-phase-of-constellation-expansion-as-newest-spacecraft-deliver-first-imagery/"
+      ]
+    ]
+  ]
+]);
+
+</script><script>
+const $=id=>document.getElementById(id),icons={
+lock:'M6 10h12v11H6z M8 10V7a4 4 0 0 1 8 0v3',
+timeline:'M2 12h5m4 0h4m4 0h3M7 9h4v6H7zM15 9h4v6h-4zM9 9V4m8 11v5',
+compare:'M3 4h7v16H3z M14 4h7v16h-7z',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5'}
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+document.querySelectorAll('i').forEach(i=>i.innerHTML=icon(i.dataset.i))
+const colors={L:['#306feb','#184ab0'],C:['#04ab9c','#006e62'],X:['#9159dd','#6b32ae'],S:['#f59a26','#985400'],P:['#e65384','#b12859']},fields=['Mission','Launch (UTC)','Country / region','Agency / operator','Radar band','Status','Sector','Orbit altitude','Ground-track repeat','Acquisition opportunity','Technology','Limitation','Later development','Unresolved gap','Status evidence','Sources']
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=s=>esc(s).replaceAll('|',' · '),date=s=>s.length===10?new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):s
+data.sort((a,b)=>a[1].localeCompare(b[1]))
+const all=data.map((d,i)=>i),picked=new Set(),options=[2,3,4,5],selects=options.map((k,j)=>'<select aria-label="'+fields[k]+'"><option value="">'+['Country','Agency','Radar band','Status'][j]+'</option>'+[...new Set(data.flatMap(d=>d[k].split('|')))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+(k===4?'-band':'')+'</option>').join('')+'</select>')
+$('options').innerHTML=selects.join('')
+let page=0,rows=all,sort='Oldest first',opened
+const refs=d=>'<div class=refs>'+d[15].map(([n,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+'</a>').join('')+'</div>'
+const value=(d,k)=>k===15?refs(d):k===1?date(d[k]):k===4?d[k].split('|').map(x=>'<span class=band style="--c:'+colors[x][0]+';--ink:'+colors[x][1]+'">'+x+'</span>').join(''):k===5?'<span class="status '+d[k]+'">'+d[k]+'</span>':fmt(d[k])
+const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+function filter(){
+ const term=normalize($('query').value),names=term.length>2&&all.some(i=>normalize(data[i][0]).includes(term))
+ const words=$('query').value.split(/\s+/).map(normalize)
+ rows=all.filter(i=>{let d=data[i],s=normalize(d.slice(0,15).join(' ')+d[4].split('|').map(b=>b+' band').join(' '));return (names?normalize(d[0]).includes(term):words.every(w=>s.includes(w)))&&options.every((k,j)=>{let v=$('options').children[j].value;return !v||d[k].split('|').includes(v)})})
+ render()
+}
+function reset(){ $('query').value='';[...$('options').children].forEach(s=>s.value='');filter()}
+$('query').oninput=filter;$('options').onchange=filter;$('reset').onclick=reset
+function timeline(){
+ const pins={0:'Seasat',2:'SIR-B',3:'ERS-1',7:'RADARSAT-1',8:'SRTM',10:'ALOS',12:'TerraSAR-X',17:'Sentinel-1A',21:'ICEYE',29:'Umbra',34:'NISAR'},pos=y=>(y-1978)/47*100
+ let ticks=[1978,1982,1986,1990,1994,1998,2002,2006,2010,2014,2018,2022,2025].map(y=>'<span class=tick style="left:'+pos(y)+'%">'+y+'</span>').join('')
+ let levels={}
+ const points=[...rows].sort((a,b)=>Number(a in pins)-Number(b in pins)).map(i=>{
+ let d=data[i],y=+d[1].slice(0,4),x=pos(y),level=levels[y]||0;levels[y]=level+1
+ let top=122-level*19,cs=d[4].split('|').map(b=>colors[b][0]),bg=cs.length===1?cs[0]:'conic-gradient('+cs.map((c,n)=>c+' '+n*100/cs.length+'% '+(n+1)*100/cs.length+'%').join()+')'
+ let label=pins[i]||(rows.length<5?d[0].split(' ')[0]:'')
+ let h=[7,12,21,34].includes(i)?16:44
+ if(!pins[i]&&label)label=rows.length===1?(i===25?'RCM':i===26?'CSG':i===35?'S-1D':label):''
+ return '<button class=mark data-open="'+i+'" style="top:'+top+'px;left:'+x+'%;background:'+bg+'" title="'+esc(d[0]+' · '+date(d[1])+' · '+d[4].replaceAll('|','/'))+'" aria-label="Open '+esc(d[0])+'"></button>'+(label?'<button class=pin data-open="'+i+'" style="left:'+x+'%;top:'+h+'px">'+label+'</button><span class=stem style="top:'+(h+21)+'px;height:'+Math.max(0,top-h-22)+'px;left:'+x+'%"></span>':'')
+ }).join('')
+ return '<article><div class=bar><h2>Launch timeline</h2><div class=legend>'+Object.keys(colors).map(x=>'<span><b style="--c:'+colors[x][0]+'"></b>'+x+'-band</span>').join('')+'</div></div><div class=scroll><div class=plot>'+ticks+points+'</div></div></article>'
+}
+function list(){
+ let ordered=sort==='Newest first'?[...rows].reverse():sort==='Name A–Z'?[...rows].sort((a,b)=>data[a][0].localeCompare(data[b][0])):rows
+ return timeline()+'<div class="bar listbar"><h2>Missions <span class=muted>('+rows.length+' of '+data.length+')</span></h2><div class=tools><select id=sort aria-label="Sort missions">'+['Oldest first','Newest first','Name A–Z'].map(x=>'<option '+(sort===x?'selected':'')+'>'+x+'</option>').join('')+'</select><button class=primary data-page=1>'+icon('compare')+'Compare'+(picked.size?' ('+picked.size+')':'')+'</button></div></div><div class="scroll panel"><table><thead><tr><th aria-label="Select"></th><th>Mission</th><th>Launch date</th><th>Country / Agency</th><th>Band</th><th>Altitude</th><th>Status</th><th></th></tr></thead><tbody>'+ordered.map(i=>{
+ let d=data[i];return '<tr data-open="'+i+'" class="'+(picked.has(i)?'selected':'')+'"><td><input type=checkbox data-check="'+i+'" aria-label="Compare '+esc(d[0])+'" '+(picked.has(i)?'checked':'')+'></td><td><button>'+esc(d[0])+'</button><small>'+d[6]+(i===35?' · Post-NISAR':'')+'</small></td><td>'+date(d[1])+'</td><td>'+fmt(d[2])+'<small>'+fmt(d[3])+'</small></td><td>'+value(d,4)+'</td><td>'+fmt(d[7])+'</td><td>'+value(d,5)+'</td><td class=chev>›</td></tr>'
+ }).join('')+'</tbody></table></div><p class=muted>Select up to four missions using the checkboxes. Open a mission for repeat cycles, limitations and sources.</p>'
+}
+const note='A ground-track repeat returns to the same orbital path. An acquisition opportunity is a possible view, sometimes from another angle or satellite. Actual revisit at your site is the time between usable acquisitions. Check timestamps, beam, pass direction and polarization.'
+function compare(){
+ let ids=[...picked]
+ return '<div class="bar listbar"><h2>Compare missions</h2><div class=tools><select id=addMission aria-label="Add mission" '+(ids.length===4?'disabled':'')+'><option value="">'+(ids.length===4?'4 of 4 selected':'+ Add mission')+'</option>'+all.filter(i=>!picked.has(i)).map(i=>'<option value="'+i+'">'+esc(data[i][0])+'</option>').join('')+'</select><button id=clear>Clear all</button></div></div>'+(ids.length<2?'<article class=empty><h3>Add '+(2-ids.length)+' more mission'+(ids.length?'':'s')+' to compare</h3><p>'+ids.map(i=>data[i][0]).join('')+'</p><button class=primary id=example>Compare Seasat, SIR-C and NISAR</button></article>':'')+(ids.length?'<p style="margin:16px 0">'+note+'</p><div class="panel scroll"><div class=cmp style="grid-template-columns:repeat('+(ids.length+1)+',max-content)">'+fields.map((f,k)=>'<div class=key>'+f+'</div>'+ids.map(i=>'<div class="'+(k===0?'head':'')+'">'+(k===0?'<button aria-label="Remove '+esc(data[i][0])+'" data-check="'+i+'">×</button>':'')+value(data[i],k)+'</div>').join('')).join('')+'</div></div>':'')
+}
+function sources(){
+ return '<article class=sources><h2>Sources and methods</h2><p>Reviewed 16 December 2026. This selection covers civil Earth observation, shuttle campaigns, public–private missions and commercial fleets. Sentinel-1D is included after NISAR to document the operational Sentinel pair. Europe groups multinational ESA missions. Country and agency identify mission partners or operators, independent of launch provider.</p><h3>How to read the intervals</h3><p>'+note+' For example, two matching NISAR acquisitions 48 days apart span four 12-day cycles.</p><h3>Evidence and scope</h3><p>Launch dates use UTC and the first launch for a series. Fleet status applies to the programme. A representative orbit may vary by spacecraft. Active reflects the latest cited operations evidence, without live telemetry. Unavailable means no reliable value was established here. A short flight may have no applicable repeat cycle.</p><p>Specifications and status come from the linked sources. Limitations, later developments and open questions are comparative interpretations. A later mission may offer a complementary capability without being a direct successor. Consult its record for supporting references.</p>'+rows.map(i=>'<details><summary>'+data[i][0]+' · '+data[i][1].slice(0,4)+'</summary><p>'+fmt(data[i][14])+'</p>'+refs(data[i])+'</details>').join('')+'</article>'
+}
+function render(){
+ $('count').textContent=picked.size;$('filters').hidden=page===1;$('download').disabled=!(page===1?picked.size:rows.length)
+ document.querySelectorAll('nav [data-page]').forEach(b=>{b.classList.toggle('on',+b.dataset.page===page);b.setAttribute('aria-pressed',+b.dataset.page===page)})
+ $('content').innerHTML=page===1?compare():!rows.length?'<article class=empty><h2>No matching missions</h2><button id=again>Reset filters</button></article>':page===2?sources():list()
+ if($('sort')&&rows.length&&rows.every(i=>data[i][1].slice(0,4)>2000)){
+ let sc=document.querySelector('.plot').parentElement;sc.scrollLeft=sc.scrollWidth*(Number(data[rows[0]][1].slice(0,4))-1978)/47-sc.clientWidth/2
+ }
+ if($('sort'))$('sort').onchange=e=>{sort=e.target.value;render()}
+ if($('addMission'))$('addMission').onchange=e=>{if(e.target.value!=='')toggle(+e.target.value)}
+ if($('again'))$('again').onclick=reset
+ if($('clear'))$('clear').onclick=()=>{picked.clear();render()}
+ if($('example'))$('example').onclick=()=>{picked.clear();[0,5,34].forEach(i=>picked.add(i));render()}
+ document.querySelectorAll('input[type=checkbox]').forEach(el=>el.disabled=picked.size===4&&!el.checked)
+}
+function openRecord(i){
+ opened=i;let d=data[i]
+ $('detail').innerHTML=value(d,4)+' '+value(d,5)+'<h2>'+esc(d[0])+'</h2><p>'+fmt(d[2])+' / '+fmt(d[3])+' · '+d[6]+'</p><button class=primary data-check="'+i+'" '+(picked.size===4&&!picked.has(i)?'disabled':'')+'>'+(picked.has(i)?'Remove from comparison':picked.size===4?'Comparison full':'Add to comparison')+'</button> <button data-page=1>Compare ('+picked.size+')</button><div class=spec>'+[1,7,8,9].map(k=>'<div class="'+(k>7?'full':'')+'"><small>'+fields[k]+'</small>'+value(d,k)+'</div>').join('')+'<details class=full><summary>How to interpret revisit</summary>'+note+'</details></div>'+[10,11,12,13,14,15].map(k=>'<h3>'+fields[k]+'</h3><p>'+value(d,k)+'</p>').join('')
+ if(!$('drawer').open){$('drawer').showModal();$('drawer').scrollTop=0}
+}
+function toggle(i){if(picked.has(i))picked.delete(i);else if(picked.size<4)picked.add(i);render();if($('drawer').open)openRecord(i)}
+$('closeBtn').onclick=()=>$('drawer').close()
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-check],[data-page],[data-open]')
+ if(e.target===$('drawer')&&e.clientX<$('drawer').getBoundingClientRect().left)$('drawer').close()
+ if(!b)return
+ if(b.dataset.page!==undefined){$('drawer').close();page=+b.dataset.page;render();window.scrollTo(0,0)}
+ else if(b.dataset.check!==undefined)toggle(+b.dataset.check)
+ else if(!e.target.closest('td:first-child'))openRecord(+b.dataset.open)
+})
+$('download').onclick=()=>{
+ let csv=[fields,...(page===1?[...picked]:rows).map(i=>data[i].map((s,k)=>k===15?s.map(a=>a.join(' — ')).join(' | '):s))].map(r=>r.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='SAR-missions-2026-12-16.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+render()
+
+</script></html>
